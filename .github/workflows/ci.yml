@@ -1,0 +1,20 @@
+name: PHP checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Run regression tests
+        run: php tests/run.php
+      - name: Check PHP syntax
+        run: find src public views -name '*.php' -print0 | xargs -0 -n1 php -l
