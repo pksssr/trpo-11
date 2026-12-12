@@ -1,0 +1,1 @@
+<section class="hero"><span class="eyebrow">404</span><h1>Страница не найдена</h1><p>Маршрут <?= e($path??'') ?> не существует.</p><a class="button" href="/catalog">В каталог</a></section>
